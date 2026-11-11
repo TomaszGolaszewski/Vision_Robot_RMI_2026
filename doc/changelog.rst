@@ -5,6 +5,11 @@ Next:
 v0.7 - Following trajectory on moving surface
 ======
 
+v0.6.13 - 11.11.2026
+------
+* Renamed files;
+* Updated README.
+
 v0.6.12 - 29.09.2026
 ------
 * Fixed the entry condition for the rotation procedure;
