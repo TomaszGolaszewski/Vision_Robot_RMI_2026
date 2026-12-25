@@ -1,6 +1,10 @@
-# Vision Robot 2026
+# Vision Robot RMI 2026
 # By Tomasz Golaszewski
-# 12.2025 -
+# 12.2025 - 09.2026
+
+# Main program for accuracy measurement 
+# - uses QR codes for positioning;
+# - the robot is controlled with 3 DoF - xyz.
 
 # R - macierz obrotu / rotation matrix
 # r - wektor wodzacy / global vector

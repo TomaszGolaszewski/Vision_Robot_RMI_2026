@@ -1,8 +1,10 @@
-# Vision_Robot_2026
+# Vision_Robot_RMI_2026
 
 ## About
 This project is part of my PhD research. 
 Its goal is to enhance the capabilities of an industrial robot by integrating machine vision.
+
+Remote Motion Interface (RMI) - which is used in this project - allows an external device—such to directly control FANUC robot motion by sending teach pendant (TP) instructions to the robot controller.
 
 **Project under development!!!**
 
@@ -34,9 +36,13 @@ Experimental script used to simulate an ultrasound treatment procedure on a pati
 ## Last changes
 
 ### Current stage:
-v0.6 - Ultrasound Therapy Project (2D)
+v0.7 - ArUco markers
 
 ### Last changes:
+v0.7.0 - 25.12.2026
+
+* Cloned assets for new main program that will use ArUco markers.
+
 v0.6.13 - 11.11.2026
 
 * Renamed files;

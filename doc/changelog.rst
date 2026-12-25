@@ -2,8 +2,17 @@ Changelog
 ======
 
 Next:
-v0.7 - Following trajectory on moving surface
+v0.8 - Following trajectory on moving surface
 ======
+
+
+v0.7.0 - 25.12.2026
+------
+* Cloned assets for new main program that will use ArUco markers.
+
+v0.7 - ArUco markers
+======
+
 
 v0.6.13 - 11.11.2026
 ------
