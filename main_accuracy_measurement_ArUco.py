@@ -17,7 +17,6 @@ import time
 import math
 
 from sys import path
-from pyzbar.pyzbar import decode
 
 # check the system and add files to path
 if os.name == "posix":
@@ -66,8 +65,8 @@ def run():
     history_kalman_prediction = []
 
     # vectors
-    s_qr_2_camera = np.array([0, 0, 0], dtype=np.float32) # position of the QR code relative to the camera
-    s_target_2_qr = np.array(QR_POSITION, dtype=np.float32) # position of target point relative to the QR code 
+    s_marker_2_camera = np.array([0, 0, 0], dtype=np.float32) # position of the ArUco marker relative to the camera
+    s_target_2_marker = np.array(QR_POSITION, dtype=np.float32) # position of target point relative to the ArUco marker 
     r_tcp = np.array(robot_current_position[:3], dtype=np.float32) # global position of robot tcp
     # temporary fixed camera position relative to tcp
     R_camera_2_tcp = rotation_matrix_x(np.pi / 2) @ rotation_matrix_y(np.pi / 2) 
@@ -110,6 +109,11 @@ def run():
         print("Cannot open camera!")
         exit()
 
+    # initializing ArUco marker detector
+    aruco_detector = cv2.aruco.ArucoDetector(
+        cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50),
+        cv2.aruco.DetectorParameters())
+
     if not TEST_VISION:
         client = initialize_connection_with_tcp_client()
         # go to start position
@@ -129,29 +133,30 @@ def run():
         is_frame, image_original_frame = webcam.read()
         image_processed = image_original_frame.copy()
   
-        # detect QR codes using pyzbar
-        decoded_objects = decode(image_original_frame)
+        # detect ArUco markers (marker_ids is None when nothing is detected)
+        markers_corners, marker_ids, _ = aruco_detector.detectMarkers(image_original_frame)
 
-        is_valid_code_detected = False
-        for obj in decoded_objects:
-            if obj.data.decode()[:3] == QR_TEXT:
-                is_valid_code_detected = True
+        is_valid_marker_detected = False
+        for corners, marker_id in zip(markers_corners, [] if marker_ids is None else marker_ids.flatten()):
+            if marker_id == ARUCO_MARKER_ID:
+                is_valid_marker_detected = True
 
-                # calculate the coordinates of the QR code relative to the camera
-                vertices_coords = np.array([[p.x, p.y] for p in obj.polygon], dtype=np.int32)
-                raw_coord = calculate_object_position_3_dof(vertices_coords)
+                # calculate the coordinates of the ArUco marker relative to the camera
+                # corners order: top-left, top-right, bottom-right, bottom-left
+                vertices_coords = corners.reshape(4, 2)
+                raw_coord = calculate_object_position_3_dof(vertices_coords, ARUCO_SIZE)
 
-                s_qr_2_camera = np.array(raw_coord, dtype=np.float32)
+                s_marker_2_camera = np.array(raw_coord, dtype=np.float32)
 
-                # draw outlines of the codes
-                image_processed = cv2.polylines(image_original_frame, [vertices_coords], True, (0, 255, 0), 3)
+                # draw outlines of the markers
+                image_processed = cv2.polylines(image_original_frame, [np.round(vertices_coords).astype(np.int32)], True, (0, 255, 0), 3)
 
                 # save frame image
                 # cv2.imwrite(os.path.join("klatki", f"frame{frame_id:06d}.jpg"), image_processed) # image_original_frame)
                 # frame_id += 1
 
         # draw window
-        cv2.imshow("QR Detection in Real-Time", image_processed)
+        cv2.imshow("ArUco Detection in Real-Time", image_processed)
 
         if not TEST_VISION:
             # time.sleep(0.02)
@@ -163,8 +168,8 @@ def run():
             # print("[FORCES]", robot_current_forces)
             r_tcp = np.array(robot_current_position[:3], dtype=np.float32)
 
-        # if is_valid_code_detected:
-        r_measurement = r_tcp + R_camera_2_tcp @ (s_target_2_qr - s_qr_2_camera)
+        # if is_valid_marker_detected:
+        r_measurement = r_tcp + R_camera_2_tcp @ (s_target_2_marker - s_marker_2_camera)
         
         # Kalman measurement update
         kalman.correct(r_measurement.reshape(-1, 1).astype(np.float32))
@@ -175,7 +180,7 @@ def run():
         v_prediction = prediction.reshape(-1)[3:]
 
         # add data to history list
-        if is_valid_code_detected and time.time() > start_time + WARM_UP_SKIP_TIME:
+        if is_valid_marker_detected and time.time() > start_time + WARM_UP_SKIP_TIME:
             history_robot_position.append(robot_current_position[:3])
             history_kalman_measurement.append(r_measurement)
             history_target_position.append(r_prediction)
@@ -188,19 +193,11 @@ def run():
             last_time_connection = time.time()
             distance_between_targets = np.linalg.norm(last_target_position - r_prediction)
             s_error = last_target_position - r_prediction
-            print("Distance between targets: ", distance_between_targets)
+            # print("Distance between targets: ", distance_between_targets)
             last_target_position = np.array(r_prediction)
 
             # send new command
             if not TEST_VISION and len(sequence_queue) < SEQUENCE_MAX_LENGTH:# and distance_between_targets > 2:
-
-                # prediction test
-                # k=2
-                # r_prediction = r_prediction + k * v_prediction
-
-                # PID test
-                # s_control = pid.update(robot_current_position[:3], r_prediction)
-                # r_prediction = robot_current_position[:3] + s_control
 
                 sequence_queue.append(sequence)
                 sequence = move_robot_cartesian_representation_with_tcp_client(client, sequence, robot_current_configuration,

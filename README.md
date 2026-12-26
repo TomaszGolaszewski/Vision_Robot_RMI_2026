@@ -8,7 +8,7 @@ Remote Motion Interface (RMI) - which is used in this project - allows an extern
 
 **Project under development!!!**
 
-### main_accuracy_measurement.py
+### main_accuracy_measurement_QR.py
 
 Experimental script used to measure the tracking latency of a robotic arm following a target represented by a QR code.
 
@@ -39,6 +39,12 @@ Experimental script used to simulate an ultrasound treatment procedure on a pati
 v0.7 - ArUco markers
 
 ### Last changes:
+v0.7.1 - 26.12.2026
+
+* Replaced QR code detection with ArUco marker detection in main_accuracy_measurement_ArUco.py;
+* Added QR code and ArUco marker parameters to settings (marker ID, marker size);
+* Added code size as a parameter of calculate_object_position_3_dof().
+
 v0.7.0 - 25.12.2026
 
 * Cloned assets for new main program that will use ArUco markers.
@@ -59,12 +65,4 @@ v0.6.11 - 28.09.2026
 * Added support for retrieving robot joint positions.
 * Added a robot return mechanism.
 * Updated the robot's start position to operate in a different configuration.
-
-v0.6.10 - 23.09.2026
-
-* Added robot configuration copying to fix the reorientation issue.
-
-v0.6.9 - 19.08.2026
-
-* Changed the method of calculating the trajectory - now the robot follows the target.
 

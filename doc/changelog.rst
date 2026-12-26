@@ -6,6 +6,12 @@ v0.8 - Following trajectory on moving surface
 ======
 
 
+v0.7.1 - 26.12.2026
+------
+* Replaced QR code detection with ArUco marker detection in main_accuracy_measurement_ArUco.py;
+* Added QR code and ArUco marker parameters to settings (marker ID, marker size);
+* Added code size as a parameter of calculate_object_position_3_dof().
+
 v0.7.0 - 25.12.2026
 ------
 * Cloned assets for new main program that will use ArUco markers.

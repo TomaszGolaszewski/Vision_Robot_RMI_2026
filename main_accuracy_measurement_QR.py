@@ -139,7 +139,7 @@ def run():
 
                 # calculate the coordinates of the QR code relative to the camera
                 vertices_coords = np.array([[p.x, p.y] for p in obj.polygon], dtype=np.int32)
-                raw_coord = calculate_object_position_3_dof(vertices_coords)
+                raw_coord = calculate_object_position_3_dof(vertices_coords, QR_SIZE)
 
                 s_qr_2_camera = np.array(raw_coord, dtype=np.float32)
 
