@@ -6,6 +6,13 @@ v0.8 - Following trajectory on moving surface
 ======
 
 
+v0.7.2 - 26.12.2026
+------
+* Added main_accuracy_measurement_6DOF.py
+    * determines position and orientation of the ArUco marker and draws its axes on the camera image;
+* Added vision_ArUco.py with 6 DoF marker pose calculation;
+* Added camera calibration file and its loading.
+
 v0.7.1 - 26.12.2026
 ------
 * Replaced QR code detection with ArUco marker detection in main_accuracy_measurement_ArUco.py;

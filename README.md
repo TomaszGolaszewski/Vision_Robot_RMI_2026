@@ -39,6 +39,13 @@ Experimental script used to simulate an ultrasound treatment procedure on a pati
 v0.7 - ArUco markers
 
 ### Last changes:
+v0.7.2 - 26.12.2026
+
+* Added main_accuracy_measurement_6DOF.py
+    * determines position and orientation of the ArUco marker and draws its axes on the camera image;
+* Added vision_ArUco.py with 6 DoF marker pose calculation;
+* Added camera calibration file and its loading.
+
 v0.7.1 - 26.12.2026
 
 * Replaced QR code detection with ArUco marker detection in main_accuracy_measurement_ArUco.py;
@@ -58,11 +65,3 @@ v0.6.12 - 29.09.2026
 
 * Fixed the entry condition for the rotation procedure;
 * Changes in workspace parameters to proceed with further testing.
-
-v0.6.11 - 28.09.2026
-
-* Added tool number override (UToolNumber, UFrameNumber).
-* Added support for retrieving robot joint positions.
-* Added a robot return mechanism.
-* Updated the robot's start position to operate in a different configuration.
-
