@@ -39,6 +39,11 @@ Experimental script used to simulate an ultrasound treatment procedure on a pati
 v0.7 - ArUco markers
 
 ### Last changes:
+v0.7.3 - 28.12.2026
+
+* Added measurement of the marker displacement relative to its first detected position in main_accuracy_measurement_6DOF.py;
+* Added displacement (dx, dy, dz) and distance (d) to the camera image.
+
 v0.7.2 - 26.12.2026
 
 * Added main_accuracy_measurement_6DOF.py

@@ -4,6 +4,7 @@
 
 # Main program for accuracy measurement 
 # - uses ArUco markers to determine position and orientation (6 DoF) of the target;
+# - measures displacement of the marker relative to its first detected position;
 # - draws the marker's axes on the camera image (x - red, y - green, z - blue);
 # - the robot is still controlled with 3 DoF - xyz.
 
@@ -42,9 +43,6 @@ from draw_graph_3D import plot_3d_trajectories
 from pid import *
 
 CAMERA_CALIBRATION_FILE = os.path.join("src", "camera_calibration_201016.yaml")
-# desired position of the marker center relative to the camera's optical axis: [x right, y down, -distance] mm
-# (the same camera view as QR_POSITION, which is measured from the image corner)
-TARGET_POSITION = [17.0, -19.0, -284.5]
 
 def run():
 
@@ -72,7 +70,7 @@ def run():
 
     # vectors
     s_marker_2_camera = np.array([0, 0, 0], dtype=np.float32) # position of the ArUco marker relative to the camera
-    s_target_2_marker = np.array(TARGET_POSITION, dtype=np.float32) # desired position of the ArUco marker relative to the camera 
+    s_start_2_camera = None # start position: first detected position of the ArUco marker relative to the camera
     r_tcp = np.array(robot_current_position[:3], dtype=np.float32) # global position of robot tcp
     # temporary fixed camera position relative to tcp
     R_camera_2_tcp = rotation_matrix_x(np.pi / 2) @ rotation_matrix_y(np.pi / 2) 
@@ -172,11 +170,22 @@ def run():
                 w, p, r = rotation_vector_to_wpr(marker_rotation)
                 s_marker_2_camera = np.array([x, y, -z], dtype=np.float32) # -z as in R_camera_2_tcp convention
 
-                # draw marker's axes and pose
+                # save the start position and calculate displacement from it (in camera axes)
+                if s_start_2_camera is None:
+                    s_start_2_camera = s_marker_2_camera
+                    print("Start position of the marker:", s_start_2_camera)
+                dx, dy, dz = (s_marker_2_camera - s_start_2_camera) * [1, 1, -1] # z sign as in the displayed pose
+                distance = np.linalg.norm([dx, dy, dz])
+
+                # draw marker's axes, pose and displacement
                 cv2.drawFrameAxes(image_processed, camera_matrix, dist_coeffs, marker_rotation, marker_position, ARUCO_SIZE, 3)
                 cv2.putText(image_processed, f"x={x:.1f} y={y:.1f} z={z:.1f} mm", (10, 30),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
                 cv2.putText(image_processed, f"w={w:.1f} p={p:.1f} r={r:.1f} deg", (10, 60),
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
+                cv2.putText(image_processed, f"dx={dx:.1f} dy={dy:.1f} dz={dz:.1f} mm", (10, 90),
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
+                cv2.putText(image_processed, f"d={distance:.1f} mm", (10, 120),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
 
                 # save frame image
@@ -196,8 +205,11 @@ def run():
             # print("[FORCES]", robot_current_forces)
             r_tcp = np.array(robot_current_position[:3], dtype=np.float32)
 
-        # if is_valid_marker_detected:
-        r_measurement = r_tcp + R_camera_2_tcp @ (s_target_2_marker - s_marker_2_camera)
+        # the robot follows the marker to keep it in the start position; until the first detection it stays in place
+        if s_start_2_camera is None:
+            r_measurement = r_tcp
+        else:
+            r_measurement = r_tcp + R_camera_2_tcp @ (s_start_2_camera - s_marker_2_camera)
         
         # Kalman measurement update
         kalman.correct(r_measurement.reshape(-1, 1).astype(np.float32))
