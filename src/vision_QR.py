@@ -11,12 +11,12 @@ def dist_two_points(point1, point2):
     # return math.sqrt((point1[0]-point2[0])**2 + (point1[1]-point2[1])**2)
     return math.hypot(point1[0]-point2[0], point1[1]-point2[1])
 
-def calculate_object_position_3_dof(vertices: list[list[float]], size_real: int=50) -> list:
+def calculate_object_position_3_dof(vertices: list[list[float]]) -> list:
     """Calculate QR code position relative to the camera.
     Return Cartesian coordinates x, y, z.
     """
     # system calibration
-    # size_real = 50 # length in mm
+    size_real = 50 # length in mm
     size_image_100 = 240 # length in pixels at a distance of 100 mm
     size_image_500 = 80 # length in pixels at a distance of 500 mm
 

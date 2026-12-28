@@ -12,12 +12,12 @@ CONNECTION_INTERVAL = 0.2 # s
 
 # QR code / ArUco marker tracking variables
 QR_TEXT = '001'
-QR_SIZE = 50 # mm
+QR_POSITION = [140.0, 80.0, -440.0] # [x, y, z] mm
 ARUCO_MARKER_ID = 0 # ID of the tracked marker
 ARUCO_SIZE = 50 # mm
-QR_POSITION = [140.0, 80.0, -440.0] # [x, y, z] mm
 MAX_ALLOWED_OFFSET = 200 # 50 # mm
 MIN_ALLOWED_OFFSET = 2 # mm
+MARKER_LOST_TIME = 1.0 # s, no motion commands are sent if the marker is not visible for longer
 
 # Ultrasound therapy variables
 CAMERA_CENTER_2_TCP = [0.0, -70.0] # [x, y] mm

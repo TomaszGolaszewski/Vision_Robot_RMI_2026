@@ -39,6 +39,17 @@ def rotation_vector_to_wpr(rotation_vector: np.ndarray) -> np.ndarray:
                        np.arctan2(-R[2, 0], np.hypot(R[0, 0], R[1, 0])),
                        np.arctan2(R[1, 0], R[0, 0])])
 
+def draw_marker_axes(image: np.ndarray, camera_matrix: np.ndarray, dist_coeffs: np.ndarray,
+                     rotation_vector: np.ndarray, position: np.ndarray, length: float, thickness: int = 3) -> None:
+    """Draw marker's axes (x - red, y - green, z - blue) on the image.
+    Unlike cv2.drawFrameAxes, it does not print a warning when an axis extends beyond the image.
+    """
+    axes = np.array([[0, 0, 0], [length, 0, 0], [0, length, 0], [0, 0, length]], dtype=np.float32)
+    points, _ = cv2.projectPoints(axes, rotation_vector, position, camera_matrix, dist_coeffs)
+    origin, *ends = np.round(points.reshape(-1, 2)).astype(int).tolist()
+    for end, color in zip(ends, [(0, 0, 255), (0, 255, 0), (255, 0, 0)]):
+        cv2.line(image, origin, end, color, thickness)
+
 # ===== TESTS =================================================
 
 def test_marker_pose():

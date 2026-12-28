@@ -39,10 +39,17 @@ Experimental script used to simulate an ultrasound treatment procedure on a pati
 v0.7 - ArUco markers
 
 ### Last changes:
+v0.7.4 - 28.12.2026
+
+* Stopped sending motion commands when the marker is not visible for longer than MARKER_LOST_TIME (main_accuracy_measurement_6DOF.py);
+* Added own function for drawing marker axes - fixed OpenCV warning when the axes extend beyond the image;
+* Removed code size parameter from calculate_object_position_3_dof() and QR_SIZE from settings.
+
 v0.7.3 - 28.12.2026
 
 * Added measurement of the marker displacement relative to its first detected position in main_accuracy_measurement_6DOF.py;
-* Added displacement (dx, dy, dz) and distance (d) to the camera image.
+* Added displacement (dx, dy, dz) and distance (d) to the camera image;
+* Robot target in main_accuracy_measurement_6DOF.py is now based on the start position of the marker instead of a fixed target position.
 
 v0.7.2 - 26.12.2026
 
@@ -56,17 +63,3 @@ v0.7.1 - 26.12.2026
 * Replaced QR code detection with ArUco marker detection in main_accuracy_measurement_ArUco.py;
 * Added QR code and ArUco marker parameters to settings (marker ID, marker size);
 * Added code size as a parameter of calculate_object_position_3_dof().
-
-v0.7.0 - 25.12.2026
-
-* Cloned assets for new main program that will use ArUco markers.
-
-v0.6.13 - 11.11.2026
-
-* Renamed files;
-* Updated README.
-
-v0.6.12 - 29.09.2026
-
-* Fixed the entry condition for the rotation procedure;
-* Changes in workspace parameters to proceed with further testing.

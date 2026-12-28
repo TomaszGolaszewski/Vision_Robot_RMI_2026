@@ -144,7 +144,7 @@ def run():
                 # calculate the coordinates of the ArUco marker relative to the camera
                 # corners order: top-left, top-right, bottom-right, bottom-left
                 vertices_coords = corners.reshape(4, 2)
-                raw_coord = calculate_object_position_3_dof(vertices_coords, ARUCO_SIZE)
+                raw_coord = calculate_object_position_3_dof(vertices_coords)
 
                 s_marker_2_camera = np.array(raw_coord, dtype=np.float32)
 

@@ -36,7 +36,7 @@ from functions_math import *
 from robot_motion_interface import *
 from robot_motion_tcp_client import *
 from stabilization import handle_stabilized_points
-from vision_ArUco import load_camera_calibration, calculate_marker_pose_6_dof, rotation_vector_to_wpr
+from vision_ArUco import load_camera_calibration, calculate_marker_pose_6_dof, rotation_vector_to_wpr, draw_marker_axes
 from draw_graph_2D import plot_data
 from draw_graph_2D import COLOR_DICT_GREY_LIME_ORANGE, COLOR_DICT_GREY_GREEN_RED
 from draw_graph_3D import plot_3d_trajectories
@@ -51,6 +51,7 @@ def run():
     start_time = time.time()
     last_time_fps = time.time()
     last_time_connection = time.time()# + WARM_UP_SKIP_TIME
+    last_time_marker_detected = 0 # no motion commands before the first detection
 
     # robot variables
     robot_current_position = [0, 0, 0, 0, 0, 0]
@@ -157,6 +158,7 @@ def run():
         for corners, marker_id in zip(markers_corners, [] if marker_ids is None else marker_ids.flatten()):
             if marker_id == ARUCO_MARKER_ID:
                 is_valid_marker_detected = True
+                last_time_marker_detected = time.time()
 
                 # corners order: top-left, top-right, bottom-right, bottom-left
                 vertices_coords = corners.reshape(4, 2)
@@ -178,7 +180,8 @@ def run():
                 distance = np.linalg.norm([dx, dy, dz])
 
                 # draw marker's axes, pose and displacement
-                cv2.drawFrameAxes(image_processed, camera_matrix, dist_coeffs, marker_rotation, marker_position, ARUCO_SIZE, 3)
+                # cv2.drawFrameAxes(image_processed, camera_matrix, dist_coeffs, marker_rotation, marker_position, ARUCO_SIZE, 3)
+                draw_marker_axes(image_processed, camera_matrix, dist_coeffs, marker_rotation, marker_position, ARUCO_SIZE)
                 cv2.putText(image_processed, f"x={x:.1f} y={y:.1f} z={z:.1f} mm", (10, 30),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
                 cv2.putText(image_processed, f"w={w:.1f} p={p:.1f} r={r:.1f} deg", (10, 60),
@@ -237,7 +240,8 @@ def run():
             last_target_position = np.array(r_prediction)
 
             # send new command
-            if not TEST_VISION and len(sequence_queue) < SEQUENCE_MAX_LENGTH:# and distance_between_targets > 2:
+            is_marker_lost = time.time() > last_time_marker_detected + MARKER_LOST_TIME
+            if not TEST_VISION and not is_marker_lost and len(sequence_queue) < SEQUENCE_MAX_LENGTH:# and distance_between_targets > 2:
 
                 sequence_queue.append(sequence)
                 sequence = move_robot_cartesian_representation_with_tcp_client(client, sequence, robot_current_configuration,
