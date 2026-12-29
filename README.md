@@ -8,6 +8,20 @@ Remote Motion Interface (RMI) - which is used in this project - allows an extern
 
 **Project under development!!!**
 
+### main_accuracy_measurement_6DOF.py
+
+Experimental script used to measure the tracking latency of a robotic arm following a target represented by a ArUco marker.
+
+<!-- <p align="center">
+  <img src="frames/frame000581.jpg" alt="Image from the robot's camera during the process" width="65%">
+  <br />
+  Image from the robot's camera during the process.
+  <br /><br />
+  <img src="figures/figure_example_ArUco_2.png" alt="Measured tracking accuracy" width="65%">
+  </br>
+  Measured tracking accuracy.
+</p> -->
+
 ### main_accuracy_measurement_QR.py
 
 Experimental script used to measure the tracking latency of a robotic arm following a target represented by a QR code.
@@ -17,7 +31,7 @@ Experimental script used to measure the tracking latency of a robotic arm follow
   <br />
   Image from the robot's camera during the process.
   <br /><br />
-  <img src="figures/figure_example_2.png" alt="Measured tracking accuracy" width="65%">
+  <img src="figures/figure_example_QR_2.png" alt="Measured tracking accuracy" width="65%">
   </br>
   Measured tracking accuracy.
 </p>
@@ -39,6 +53,10 @@ Experimental script used to simulate an ultrasound treatment procedure on a pati
 v0.7 - ArUco markers
 
 ### Last changes:
+v0.7.5 - 29.12.2026
+
+* Minor changes following the test with the robot.
+
 v0.7.4 - 28.12.2026
 
 * Stopped sending motion commands when the marker is not visible for longer than MARKER_LOST_TIME (main_accuracy_measurement_6DOF.py);

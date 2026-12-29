@@ -6,6 +6,10 @@ v0.8 - Following trajectory on moving surface
 ======
 
 
+v0.7.5 - 29.12.2026
+------
+* Minor changes following the test with the robot.
+
 v0.7.4 - 28.12.2026
 ------
 * Stopped sending motion commands when the marker is not visible for longer than MARKER_LOST_TIME (main_accuracy_measurement_6DOF.py);

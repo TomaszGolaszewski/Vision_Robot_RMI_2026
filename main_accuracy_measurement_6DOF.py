@@ -236,12 +236,13 @@ def run():
             last_time_connection = time.time()
             distance_between_targets = np.linalg.norm(last_target_position - r_prediction)
             s_error = last_target_position - r_prediction
-            # print("Distance between targets: ", distance_between_targets)
+            print("Distance between targets: ", distance_between_targets)
             last_target_position = np.array(r_prediction)
 
             # send new command
             is_marker_lost = time.time() > last_time_marker_detected + MARKER_LOST_TIME
-            if not TEST_VISION and not is_marker_lost and len(sequence_queue) < SEQUENCE_MAX_LENGTH:# and distance_between_targets > 2:
+            if not TEST_VISION and not is_marker_lost and len(sequence_queue) < SEQUENCE_MAX_LENGTH \
+                        and distance_between_targets > MIN_ALLOWED_OFFSET:
 
                 sequence_queue.append(sequence)
                 sequence = move_robot_cartesian_representation_with_tcp_client(client, sequence, robot_current_configuration,
@@ -296,7 +297,7 @@ def run():
         plot_3d_trajectories([
                         (history_kalman_measurement, "green", "Robot trajectory"),
                         (history_kalman_prediction, "orange", "Target trajectory"),
-                        ([[0,0,0], robot_current_position[:3]], "black", "Robot")])
+        ]) # ([[0,0,0], robot_current_position[:3]], "black", "Robot")])
 
 if __name__ == "__main__":
     run()

@@ -7,7 +7,7 @@ PORT_CONNECTION_PROCEDURE = 16001
 # Vision
 TEST_VISION = True # True == test (vision only) or False == run with robot
 SIMULATE_ROBOT_MOVEMENT = True
-CAMERA_ID = 1 # 0
+CAMERA_ID = 0 # 0
 CONNECTION_INTERVAL = 0.2 # s
 
 # QR code / ArUco marker tracking variables
@@ -16,7 +16,7 @@ QR_POSITION = [140.0, 80.0, -440.0] # [x, y, z] mm
 ARUCO_MARKER_ID = 0 # ID of the tracked marker
 ARUCO_SIZE = 50 # mm
 MAX_ALLOWED_OFFSET = 200 # 50 # mm
-MIN_ALLOWED_OFFSET = 2 # mm
+MIN_ALLOWED_OFFSET = 1 # mm
 MARKER_LOST_TIME = 1.0 # s, no motion commands are sent if the marker is not visible for longer
 
 # Ultrasound therapy variables
@@ -101,9 +101,9 @@ WARM_UP_SKIP_TIME = 4 # s
 ROTATION_TIME = 4 # s
 
 # UI variables
-SHOW_KALMAN_ERROR = False # True
-SHOW_ROBOT_ERROR = False # True
-SHOW_3D_TRAJECTORIES = False
+SHOW_KALMAN_ERROR = 1 # False # True
+SHOW_ROBOT_ERROR = 1 # False # True
+SHOW_3D_TRAJECTORIES = 1 # False
 
 # Old debug variables
 USE_FAKE_SOCKET = False
