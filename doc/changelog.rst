@@ -6,6 +6,10 @@ v0.8 - Following trajectory on moving surface
 ======
 
 
+v0.7.6 - 30.12.2026
+------
+* Updated notes and README files.
+
 v0.7.5 - 29.12.2026
 ------
 * Minor changes following the test with the robot.

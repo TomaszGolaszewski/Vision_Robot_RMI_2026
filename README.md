@@ -4,7 +4,7 @@
 This project is part of my PhD research. 
 Its goal is to enhance the capabilities of an industrial robot by integrating machine vision.
 
-Remote Motion Interface (RMI) - which is used in this project - allows an external device—such to directly control FANUC robot motion by sending teach pendant (TP) instructions to the robot controller.
+Remote Motion Interface (RMI) - which is used in this project - allows an external device to directly control FANUC robot motion by sending teach pendant (TP) instructions to the robot controller.
 
 **Project under development!!!**
 
@@ -12,15 +12,17 @@ Remote Motion Interface (RMI) - which is used in this project - allows an extern
 
 Experimental script used to measure the tracking latency of a robotic arm following a target represented by a ArUco marker.
 
-<!-- <p align="center">
-  <img src="frames/frame000581.jpg" alt="Image from the robot's camera during the process" width="65%">
+<p align="center">
+  <img src="screens/screenshot_ArUco_1_20261230.png" alt="Image from the robot's camera during the process" width="65%">
   <br />
   Image from the robot's camera during the process.
   <br /><br />
-  <img src="figures/figure_example_ArUco_2.png" alt="Measured tracking accuracy" width="65%">
+  <img src="figures/figure_example_ArUco_2.png" alt="Measured tracking accuracy" width="50.1%">
+  <img src="figures/figure_example_ArUco_3.png" alt="Robot trajectory." width="47.9%">
   </br>
-  Measured tracking accuracy.
-</p> -->
+  :arrow_left: Measured tracking accuracy.
+  :arrow_right: Robot trajectory.
+</p>
 
 ### main_accuracy_measurement_QR.py
 
@@ -53,6 +55,10 @@ Experimental script used to simulate an ultrasound treatment procedure on a pati
 v0.7 - ArUco markers
 
 ### Last changes:
+v0.7.6 - 30.12.2026
+
+* Updated notes and README files.
+
 v0.7.5 - 29.12.2026
 
 * Minor changes following the test with the robot.

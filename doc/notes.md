@@ -1,4 +1,4 @@
-# Vision_Robot_2026
+# Vision_Robot_RMI_2026
 
 ## Instalation
 Install python packages:
@@ -45,3 +45,18 @@ Address:
 
 Mask: 
 255.255.255.0
+
+## Linux
+Configuration and launch:
+```
+sudo apt install python3-venv libzbar0t64
+```
+```
+python3 -m venv .venv
+```
+```
+.venv/bin/pip install numpy matplotlib pyzbar "opencv-python>=4.7"
+```
+```
+.venv/bin/python main_accuracy_measurement_6DOF.py
+```
